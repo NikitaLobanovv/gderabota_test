@@ -1,0 +1,11 @@
+.env
+*.log
+.DS_Store
+
+# Docker volumes (created at runtime)
+/mysql_data/
+
+# Editor/IDE
+.idea/
+.vscode/
+*.swp
