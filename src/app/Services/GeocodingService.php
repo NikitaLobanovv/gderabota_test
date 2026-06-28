@@ -7,12 +7,10 @@ class GeocodingService
     private const API_URL = 'https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address';
 
     private string $token;
-    private string $secret;
 
     public function __construct()
     {
-        $this->token  = config('dadata.token', '');
-        $this->secret = config('dadata.secret', '');
+        $this->token = config('dadata.token', '');
     }
 
     public function geocode(string $query): array
@@ -32,7 +30,7 @@ class GeocodingService
         $raw = $this->post(self::API_URL, $payload);
 
         if ($raw === null) {
-            return [['error' => 'Ошибка соединения с DaData API. Проверьте интернет-доступ из контейнера.']];
+            return [['error' => 'Ошибка соединения с DaData API.']];
         }
 
         $data = json_decode($raw, true);
@@ -50,18 +48,14 @@ class GeocodingService
 
     private function post(string $url, string $payload): ?string
     {
-        $headers = implode("\r\n", [
-            'Content-Type: application/json',
-            'Accept: application/json',
-            'Authorization: Token ' . $this->token,
-            'X-Secret: ' . $this->secret,
-            'Content-Length: ' . strlen($payload),
-        ]);
-
         $context = stream_context_create([
             'http' => [
-                'method'        => 'POST',
-                'header'        => $headers,
+                'method'  => 'POST',
+                'header'  => implode("\r\n", [
+                    'Content-Type: application/json',
+                    'Accept: application/json',
+                    'Authorization: Token ' . $this->token,
+                ]),
                 'content'       => $payload,
                 'timeout'       => 10,
                 'ignore_errors' => true,
@@ -74,11 +68,8 @@ class GeocodingService
             return null;
         }
 
-        $status = 0;
-        if (!empty($http_response_header)) {
-            preg_match('/HTTP\/\S+\s+(\d+)/', $http_response_header[0], $m);
-            $status = (int) ($m[1] ?? 0);
-        }
+        preg_match('/HTTP\/\S+\s+(\d+)/', $http_response_header[0] ?? '', $m);
+        $status = (int) ($m[1] ?? 0);
 
         return $status === 200 ? $body : null;
     }

@@ -11,7 +11,6 @@ class GeocodingController extends Controller
 {
     public function __construct(private readonly GeocodingService $geocodingService) {}
 
-    /** Show the search form (GET /geocoding) */
     public function index()
     {
         $searches = Search::orderByDesc('created_at')->limit(10)->get();
@@ -24,7 +23,6 @@ class GeocodingController extends Controller
         ]);
     }
 
-    /** Handle search form submission (POST /geocoding) */
     public function search(Request $request)
     {
         $request->validate([

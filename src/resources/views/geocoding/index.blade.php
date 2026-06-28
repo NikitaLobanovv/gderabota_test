@@ -6,15 +6,6 @@
 
 <div class="space-y-6">
 
-    {{-- Task header --}}
-    <div class="bg-white rounded-2xl shadow-sm p-6">
-        <h1 class="text-2xl font-bold text-slate-800 mb-1">Поиск мест</h1>
-        <p class="text-slate-500">
-            Введите адрес Москвы — приложение покажет район, ближайшие станции метро, улицу и дом.
-            Уникальные запросы сохраняются в БД.
-        </p>
-    </div>
-
     {{-- Search form --}}
     <div class="bg-white rounded-2xl shadow-sm p-6">
         <form method="POST" action="{{ route('geocoding.search') }}">
@@ -117,7 +108,7 @@
         </div>
     @elseif($query !== '')
         <div class="bg-white rounded-2xl shadow-sm p-6 text-center text-slate-400">
-            По запросу «{{ $query }}» адресов в Москве не найдено.
+            По запросу «{{ $query }}» адресов не найдено.
         </div>
     @endif
 
@@ -125,7 +116,7 @@
     @if($searches->isNotEmpty())
         <div class="bg-white rounded-2xl shadow-sm p-6">
             <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">
-                История уникальных запросов (из БД)
+                История уникальных запросов
             </h2>
             <ul class="divide-y divide-slate-100">
                 @foreach($searches as $search)
